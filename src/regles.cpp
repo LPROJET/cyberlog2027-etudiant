@@ -7,15 +7,21 @@
 
 // Tests : tests/test_regles.cpp.
 
-// US-04 : liste noire.
+// US-04 : liste noire (solution de la story, fournie par le point de reprise).
 std::vector<Alerte> detecterListeNoire(const std::vector<LogEntry>& entrees,
                                        const std::vector<std::string>& listeNoire) {
-    // TODO 1. Pour chaque entrée : si son IP est dans listeNoire (contient) et pas encore signalée,
-    // TODO 2. ajouter creerAlerte(3, "ListeNoire", e.ip, "adresse IP de la liste noire : " + e.ip, e.horodatage)
-    // TODO 3. et mémoriser l'IP (une seule alerte par IP).
     std::vector<Alerte> alertes;
-    (void)entrees;
-    (void)listeNoire;
+    std::vector<std::string> ipDejaSignalees;
+
+    for (std::size_t i = 0; i < entrees.size(); i++) {
+        const LogEntry& e = entrees[i];
+        if (contient(listeNoire, e.ip) && !contient(ipDejaSignalees, e.ip)) {
+            alertes.push_back(creerAlerte(3, "ListeNoire", e.ip,
+                                          "adresse IP de la liste noire : " + e.ip,
+                                          e.horodatage));
+            ipDejaSignalees.push_back(e.ip);
+        }
+    }
     return alertes;
 }
 

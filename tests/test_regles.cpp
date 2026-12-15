@@ -16,15 +16,18 @@ TEST(ListeNoire, UneAlerteMemeSiVueTroisFois) {
 }
 
 TEST(ListeNoire, IpNonListee) {
-    // TODO : écrire ce test. Scénario : ip Non Listee.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::vector<std::string> liste;
+    liste.push_back("203.0.113.66");
+    std::vector<LogEntry> v;
+    v.push_back(creer(0, "10.0.0.1", "alice", "LOGIN", "SUCCESS"));
+    EXPECT_EQ(0, nb(detecterListeNoire(v, liste)));
 }
 
 TEST(ListeNoire, ListeVide) {
-    // TODO : écrire ce test. Scénario : liste Vide.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::vector<std::string> liste;
+    std::vector<LogEntry> v;
+    v.push_back(creer(0, "10.0.0.1", "alice", "LOGIN", "SUCCESS"));
+    EXPECT_EQ(0, nb(detecterListeNoire(v, liste)));
 }
 
 // ----- Hors horaires (US-05) : plage autorisée 7 h - 20 h UTC -----
