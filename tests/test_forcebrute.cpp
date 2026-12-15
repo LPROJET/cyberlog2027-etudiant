@@ -6,7 +6,6 @@
 // ----- Force brute (US-03) : seuil 5, fenêtre 60 s -----
 
 TEST(ForceBrute, CinqEchecsEn40Secondes) {
-    EN_ATTENTE("US-03 : detecterForceBruteSimple pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::vector<Alerte> a = detecterForceBruteSimple(echecs({0, 10, 20, 30, 40}));
     ASSERT_EQ(1, nb(a));
     EXPECT_EQ(2, a[0].niveau);
