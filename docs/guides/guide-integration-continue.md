@@ -60,6 +60,8 @@ Points à comprendre :
 
 - `-C Release` / `--config Release` : sous Windows (Visual Studio) la configuration se choisit à la compilation ; si on l'oublie, `ctest` répond *No tests were found*.
 - **Une étape qui retourne un code d'erreur fait échouer tout le job.** C'est pour cela que `tests_unitaires` retourne `1` quand un test échoue.
+- **Un test « en attente » n'est ni vert ni rouge** : il ne fait pas échouer la CI (code `0`). Le tag de livraison `vX.Y.Z` lance `release.yml`, qui configure `-DTESTS_STRICTS=ON` : `tests_unitaires --strict` retourne alors `2` s'il reste un test en attente, et la release n'est pas publiée.
+- `fail-fast: false` : si le job Linux échoue, le job Windows va quand même au bout. On voit les deux résultats.
 - `if: runner.os == 'Linux'` limite une étape à Linux (benchmark, artefacts) : les chemins des exécutables diffèrent sous Windows (`build/Release/...`).
 
 ## 4. Où voir le résultat ?
@@ -79,6 +81,8 @@ Points à comprendre :
 | CI-4 | Introduire une faute de syntaxe | l'étape *Compiler* échoue : lire l'erreur du compilateur |
 | CI-5 | Rendre vrai en local mais faux en CI : oublier de `git add` un fichier de `data/` | les tests de fichier échouent en CI : *Je n'ai pas commité tous mes fichiers* |
 | CI-6 | Activer l'étape *Banc d'essai* (bonus, US-09) | un fichier `banc_essai.txt` dans les artefacts |
+| CI-8 | Lire la dernière ligne du journal des tests sur `main` | `47 tests, 0 en echec, 38 en attente` : la CI est **verte** alors que des tests restent à écrire |
+| CI-9 | Supprimer la ligne `EN_ATTENTE` d'un test de votre story, pousser sans écrire le code | croix rouge : le test est maintenant actif et il échoue |
 
 ### Exercice CI-7 : lire un journal rouge (extrait réel)
 
@@ -94,7 +98,7 @@ Test project /…/build
 [ RUN  ] Journal.TropPeuDeChamps
     ECHEC tests/test_journal.cpp:19 : attendu vrai : lireLigne("1767225600;192.168.1.10;alice", e)
 [ECHEC ] Journal.TropPeuDeChamps
-79 tests, 2 en echec
+79 tests, 2 en echec, 0 en attente
 
 0% tests passed, 1 tests failed out of 1
 The following tests FAILED:
@@ -108,10 +112,10 @@ The following tests FAILED:
 5. Quelle est la première chose à faire pour corriger ?
 
 **Solution.**
-1. **2 sur 79** (ligne `79 tests, 2 en echec`).
+1. **2 sur 79** (ligne `79 tests, 2 en echec, 0 en attente`).
 2. `tests/test_arguments.cpp` ligne 14 et `tests/test_journal.cpp` ligne 19.
 3. Le programme a produit `data/exemple.log` ; le test attendait `data/autre.log`.
-4. Pour ctest, **tout l'exécutable** `tests_unitaires` est un seul test (`add_test`). Les 79 tests sont ceux de `mini_test.h` à l'intérieur : c'est la ligne `79 tests, 2 en echec` qui compte.
+4. Pour ctest, **tout l'exécutable** `tests_unitaires` est un seul test (`add_test`). Les 79 tests sont ceux de `mini_test.h` à l'intérieur : c'est la ligne `79 tests, 2 en echec, 0 en attente` qui compte.
 5. Lire le **premier** `ECHEC`, ouvrir le fichier à la ligne indiquée, et se demander si c'est le test ou le code qui a tort. Reproduire en local avec `ctest --test-dir build -C Release --output-on-failure`.
 
 Un autre cas fréquent : le code ne **compile** pas. Le journal s'arrête alors à l'étape *Compiler* et la première ligne contenant `error:` indique le fichier, la ligne et la raison (par exemple `no match for 'operator=='` quand on compare un `int` à un `std::string`). Les lignes `note:` qui suivent sont des pistes : lisez-les en dernier.
