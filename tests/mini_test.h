@@ -1,6 +1,13 @@
 #pragma once
 // Mini-bibliothèque de tests : mêmes macros que GoogleTest (TEST, EXPECT_EQ, EXPECT_TRUE...).
 // Pour passer à GoogleTest plus tard, il suffit de remplacer cet #include par <gtest/gtest.h>.
+//
+// Un test peut avoir TROIS états :
+//   OK       : tous ses EXPECT_... sont vrais ;
+//   ECHEC    : au moins un EXPECT_... est faux (la CI devient rouge) ;
+//   EN ATTENTE : le test est marqué EN_ATTENTE(...) ou A_COMPLETER() : « pas encore à faire ».
+//                Il ne fait pas échouer la CI. Le mode strict (--strict) le refuse : c'est ce que
+//                vérifie la livraison (tag vX.Y.Z) pour s'assurer qu'il ne reste plus rien en attente.
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -18,9 +25,16 @@ inline std::vector<Cas>& tousLesCas() {
     return cas;
 }
 
+// Nombre d'échecs du test en cours (les échecs d'un test « en attente » ne comptent pas).
 inline int& nbEchecsDuCas() {
     static int n = 0;
     return n;
+}
+
+// Vrai si le test en cours est marqué « en attente ».
+inline bool& casEnAttente() {
+    static bool attente = false;
+    return attente;
 }
 
 struct Enregistreur {
@@ -37,30 +51,54 @@ std::string texte(const T& valeur) {
 }
 
 inline void signaler(const char* fichier, int ligne, const std::string& message) {
+    if (casEnAttente()) {
+        // Test en attente : on montre ce qui échouerait, sans le compter comme un échec.
+        std::cout << "    (en attente) " << fichier << ":" << ligne << " : " << message << "\n";
+        return;
+    }
     std::cout << "    ECHEC " << fichier << ":" << ligne << " : " << message << "\n";
     nbEchecsDuCas()++;
 }
 
-// Lance tous les tests. Retourne 0 si tout est vert, 1 sinon (utilisé par CTest et la CI).
+// Marque le test en cours « en attente » (voir les macros EN_ATTENTE et A_COMPLETER).
+inline void enAttente(const char* fichier, int ligne, const std::string& raison) {
+    std::cout << "    EN ATTENTE " << fichier << ":" << ligne << " : " << raison << "\n";
+    casEnAttente() = true;
+}
+
+// Lance tous les tests. Retourne 0 si aucun test n'échoue, 1 sinon (utilisé par CTest et la CI).
 // Option : lancerTous("Mutex") ne lance que les tests dont le nom contient "Mutex".
-inline int lancerTous(const std::string& filtre = "") {
+// Mode strict : retourne 2 s'il reste des tests en attente (utilisé pour livrer une version).
+inline int lancerTous(const std::string& filtre = "", bool strict = false) {
     int echoues = 0;
+    int enAttenteTotal = 0;
     int lances = 0;
     for (std::size_t i = 0; i < tousLesCas().size(); i++) {
         if (tousLesCas()[i].nom.find(filtre) == std::string::npos) continue;
         lances++;
         nbEchecsDuCas() = 0;
+        casEnAttente() = false;
         std::cout << "[ RUN  ] " << tousLesCas()[i].nom << "\n";
         tousLesCas()[i].fonction();
-        if (nbEchecsDuCas() == 0) {
-            std::cout << "[  OK  ] " << tousLesCas()[i].nom << "\n";
-        } else {
+        if (nbEchecsDuCas() > 0) {
             std::cout << "[ECHEC ] " << tousLesCas()[i].nom << "\n";
             echoues++;
+        } else if (casEnAttente()) {
+            std::cout << "[ATTENTE] " << tousLesCas()[i].nom << "\n";
+            enAttenteTotal++;
+        } else {
+            std::cout << "[  OK  ] " << tousLesCas()[i].nom << "\n";
         }
     }
-    std::cout << "\n" << lances << " tests, " << echoues << " en echec\n";
-    return echoues == 0 ? 0 : 1;
+    std::cout << "\n" << lances << " tests, " << echoues << " en echec, " << enAttenteTotal
+              << " en attente\n";
+    if (echoues > 0) return 1;
+    if (strict && enAttenteTotal > 0) {
+        std::cout << "Mode strict : il reste " << enAttenteTotal
+                  << " test(s) en attente. Ecrivez-les ou supprimez la ligne EN_ATTENTE.\n";
+        return 2;
+    }
+    return 0;
 }
 
 }  // namespace mini_test
@@ -110,6 +148,14 @@ inline int lancerTous(const std::string& filtre = "") {
         }                                                                             \
     } while (0)
 
-// Test « à trous » : ce test est à écrire par vous. Il échoue tant que vous ne l'avez pas écrit.
-// Remplacez la ligne  A_COMPLETER();  par vos EXPECT_... puis lancez les tests.
-#define A_COMPLETER() mini_test::signaler(__FILE__, __LINE__, "ce test est a completer (voir le TODO)")
+// Test « à trous » : ce test est à écrire par vous. Il est « en attente » (la CI reste verte)
+// tant qu'il contient cette ligne. Remplacez  A_COMPLETER();  par vos EXPECT_... puis lancez
+// les tests : le test devient actif, donc OK s'il est juste, ECHEC sinon.
+#define A_COMPLETER() \
+    mini_test::enAttente(__FILE__, __LINE__, "ce test est a completer (voir le TODO)")
+
+// Test déjà écrit, mais dont le code à tester n'existe pas encore : mettez cette ligne en première
+// ligne du test. Il est « en attente » (la CI reste verte). Quand vous commencez la story,
+// SUPPRIMEZ la ligne : le test devient rouge, vous écrivez le code, il devient vert.
+// (Les échecs d'un test en attente sont affichés « (en attente) » mais ne sont pas comptés.)
+#define EN_ATTENTE(raison) mini_test::enAttente(__FILE__, __LINE__, raison)
