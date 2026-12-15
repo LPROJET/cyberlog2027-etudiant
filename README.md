@@ -18,7 +18,7 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
-`tests_unitaires <texte>` lance seulement les tests dont le nom contient `<texte>`. Un test qui affiche « ce test est a completer » est à écrire par vous.
+`tests_unitaires <texte>` lance seulement les tests dont le nom contient `<texte>`. Un test « en attente » (message `EN ATTENTE ... ce test est a completer`) est à écrire par vous. Le résumé final donne `N tests, M en echec, P en attente` : un test en attente ne fait pas échouer la CI, donc `main` est vert dès le départ.
 
 ## Où trouver quoi
 | Dossier | Contenu |

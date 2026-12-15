@@ -1,6 +1,6 @@
 # 04 - Backlog produit
 
-14 stories : 10 obligatoires (**26 points**) et 4 bonus (**11 points**). « Fournie » : le code est donné, le binôme **intègre et explique**. « Codée » : le binôme écrit le code après avoir complété les tests « à trous ».
+14 stories : 10 obligatoires (**26 points**) et 4 bonus (**11 points**). « Fournie » : le code est donné, le binôme **intègre et explique**. « Codée » : le binôme écrit le code après avoir complété les tests « à trous » (un test « en attente » ne fait pas échouer la CI).
 
 | ID | User story | Priorité | Pts | Sprint | Nature | Critères d'acceptation (extraits) |
 |---|---|---|---|---|---|---|
