@@ -10,6 +10,7 @@ on:
 jobs:
   construire-et-tester:
     strategy:
+      fail-fast: false   # un échec sous Linux n'annule pas le job Windows : on voit les deux résultats
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
