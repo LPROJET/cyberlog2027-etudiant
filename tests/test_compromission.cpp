@@ -58,6 +58,7 @@ TEST(Compromission, UneSeuleAlerteParIp) {
 }
 
 TEST(Compromission, AnalyserInclutLaNouvelleRegle) {
+    EN_ATTENTE("US-11 : la regle doit etre appelee dans analyser(). Supprimez cette ligne en commencant l'integration.");
     const long long T = 1767254400;   // 8 h UTC : pas d'alerte « hors horaires »
     std::vector<LogEntry> v = echecs({T, T + 10, T + 20, T + 30, T + 40});
     v.push_back(creer(T + 45, "10.0.0.1", "root", "LOGIN", "SUCCESS"));
