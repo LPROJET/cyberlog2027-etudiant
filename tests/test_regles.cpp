@@ -6,7 +6,6 @@
 // ----- Liste noire (US-04) -----
 
 TEST(ListeNoire, UneAlerteMemeSiVueTroisFois) {
-    EN_ATTENTE("US-04 : detecterListeNoire pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::vector<std::string> liste;
     liste.push_back("203.0.113.66");
     std::vector<LogEntry> v;
