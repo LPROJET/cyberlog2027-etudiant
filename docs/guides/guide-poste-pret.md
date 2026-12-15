@@ -22,7 +22,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Résultat attendu : `79 tests, 0 en echec` dans la sortie, et `100% tests passed` à la fin.
+Résultat attendu sur `main` : `47 tests, 0 en echec, 38 en attente` dans la sortie (les tests à écrire sont « en attente »), et `100% tests passed` à la fin.
 
 ## Méthode 2 : avec un script
 
