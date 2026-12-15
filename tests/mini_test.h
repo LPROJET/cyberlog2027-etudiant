@@ -60,10 +60,19 @@ inline void signaler(const char* fichier, int ligne, const std::string& message)
     nbEchecsDuCas()++;
 }
 
+// Faut-il quand même exécuter le corps d'un test en attente ? Non (valeur modifiable : le
+// compilateur ne peut pas en faire une constante, donc aucun avertissement « code inatteignable »).
+inline bool& executerLesTestsEnAttente() {
+    static bool executer = false;
+    return executer;
+}
+
 // Marque le test en cours « en attente » (voir les macros EN_ATTENTE et A_COMPLETER).
-inline void enAttente(const char* fichier, int ligne, const std::string& raison) {
+// Retourne true quand le reste du test doit être sauté.
+inline bool enAttente(const char* fichier, int ligne, const std::string& raison) {
     std::cout << "    EN ATTENTE " << fichier << ":" << ligne << " : " << raison << "\n";
     casEnAttente() = true;
+    return !executerLesTestsEnAttente();
 }
 
 // Lance tous les tests. Retourne 0 si aucun test n'échoue, 1 sinon (utilisé par CTest et la CI).
@@ -157,5 +166,6 @@ inline int lancerTous(const std::string& filtre = "", bool strict = false) {
 // Test déjà écrit, mais dont le code à tester n'existe pas encore : mettez cette ligne en première
 // ligne du test. Il est « en attente » (la CI reste verte). Quand vous commencez la story,
 // SUPPRIMEZ la ligne : le test devient rouge, vous écrivez le code, il devient vert.
-// (Les échecs d'un test en attente sont affichés « (en attente) » mais ne sont pas comptés.)
-#define EN_ATTENTE(raison) mini_test::enAttente(__FILE__, __LINE__, raison)
+// Le reste du test n'est pas exécuté : un test en attente ne peut ni échouer ni ralentir la CI.
+#define EN_ATTENTE(raison) \
+    if (mini_test::enAttente(__FILE__, __LINE__, raison)) return
