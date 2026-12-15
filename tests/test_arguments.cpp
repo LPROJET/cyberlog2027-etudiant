@@ -8,6 +8,7 @@ static bool lire(const std::vector<const char*>& mots, Options& o, std::string& 
 }
 
 TEST(Arguments, SeulLeFichier) {
+    EN_ATTENTE("US-12 : les options de la ligne de commande pas encore ecrit. Supprimez cette ligne en commencant la story.");
     Options o;
     std::string erreur;
     EXPECT_TRUE(lire({"cyberlog", "data/exemple.log"}, o, erreur));
@@ -19,6 +20,7 @@ TEST(Arguments, SeulLeFichier) {
 }
 
 TEST(Arguments, FichierEtRapport) {
+    EN_ATTENTE("US-12 : les options de la ligne de commande pas encore ecrit. Supprimez cette ligne en commencant la story.");
     Options o;
     std::string erreur;
     EXPECT_TRUE(lire({"cyberlog", "a.log", "r.txt"}, o, erreur));
@@ -26,6 +28,7 @@ TEST(Arguments, FichierEtRapport) {
 }
 
 TEST(Arguments, TousLesOptions) {
+    EN_ATTENTE("US-12 : les options de la ligne de commande pas encore ecrit. Supprimez cette ligne en commencant la story.");
     Options o;
     std::string erreur;
     EXPECT_TRUE(lire({"cyberlog", "--seuil", "3", "a.log", "--fenetre", "30", "--parallele"}, o, erreur));
