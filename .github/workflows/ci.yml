@@ -1,0 +1,100 @@
+# Intégration continue : à chaque push sur main et à chaque pull request,
+# GitHub compile le projet et lance les tests, sous Linux ET sous Windows.
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  construire-et-tester:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer (CMake)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compiler
+        run: cmake --build build --config Release
+
+      - name: Lancer les tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      # Mesure de performance (Linux seulement)
+      - name: Banc d'essai
+        if: runner.os == 'Linux' && hashFiles('outils/banc_essai.cpp') != ''
+        run: |
+          ./build/generateur 20000 build/essai.log
+          ./build/banc_essai build/essai.log | tee build/banc_essai.txt
+
+      - name: Rapport d'exemple
+        if: runner.os == 'Linux' && hashFiles('app/main.cpp') != ''
+        run: ./build/cyberlog data/exemple.log build/rapport.txt
+
+      # US-14 : on lance le serveur, puis la rafale de clients. Avec le mutex, le compteur
+      # est exact et rafale retourne 0. (Linux seulement : le serveur tourne en arrière-plan.)
+      - name: Serveur et rafale de clients
+        if: runner.os == 'Linux' && hashFiles('app/serveur.cpp') != ''
+        run: |
+          ./build/serveur 5000 4 &
+          sleep 1
+          ./build/rafale 4 5000 | tee build/rafale.txt
+          kill %1
+
+      - name: Conserver les résultats
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats
+          path: |
+            build/banc_essai.txt
+            build/rapport.txt
+            build/rafale.txt
+
+  # Les threads sont vérifiés par ThreadSanitizer (Linux seulement).
+  # Il détecte les "data races" même quand le résultat du test est juste par chance.
+  threads-sanitizer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer avec ThreadSanitizer
+        run: cmake -S . -B build-tsan -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-fsanitize=thread -g"
+
+      - name: Compiler
+        run: cmake --build build-tsan
+
+      - name: Tests des threads
+        run: |
+          ./build-tsan/tests_unitaires Parallele
+          ./build-tsan/tests_unitaires Mutex
+          ./build-tsan/tests_unitaires Semaphore
+          ./build-tsan/tests_unitaires Protocole
+
+  # Documentation Doxygen : on la génère et on conserve le résultat.
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Doxygen
+        run: sudo apt-get update && sudo apt-get install -y doxygen
+
+      - name: Générer la documentation
+        run: doxygen Doxyfile 2>&1 | tee doxygen-avertissements.txt
+
+      - name: Conserver la documentation
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-doxygen
+          path: |
+            docs/doxygen/html
+            doxygen-avertissements.txt

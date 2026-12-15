@@ -1,0 +1,34 @@
+/**
+ * @file regles.cpp
+ * @brief US-04 (liste noire) et US-05 (hors horaires).
+ * @todo Doxygen : compléter ce @brief si vous ajoutez des fonctions auxiliaires.
+ */
+#include "detection.h"
+
+// Tests : tests/test_regles.cpp.
+
+// US-04 : liste noire.
+std::vector<Alerte> detecterListeNoire(const std::vector<LogEntry>& entrees,
+                                       const std::vector<std::string>& listeNoire) {
+    // TODO 1. Pour chaque entrée : si son IP est dans listeNoire (contient) et pas encore signalée,
+    // TODO 2. ajouter creerAlerte(3, "ListeNoire", e.ip, "adresse IP de la liste noire : " + e.ip, e.horodatage)
+    // TODO 3. et mémoriser l'IP (une seule alerte par IP).
+    std::vector<Alerte> alertes;
+    (void)entrees;
+    (void)listeNoire;
+    return alertes;
+}
+
+// US-05 : connexions hors horaires.
+std::vector<Alerte> detecterHorsHoraires(const std::vector<LogEntry>& entrees,
+                                         int heureDebut, int heureFin) {
+    // TODO 1. Pour chaque entrée qui est un LOGIN réussi (evenement "LOGIN" et resultat "SUCCESS") :
+    // TODO 2. calculer heure = heureUtc(e.horodatage) ;
+    // TODO 3. si heure < heureDebut ou heure >= heureFin : creerAlerte(1, "HorsHoraires", e.ip, message, e.horodatage)
+    //         avec le message  "connexion de " + utilisateur + " a " + heure + " h UTC (hors horaires)".
+    std::vector<Alerte> alertes;
+    (void)entrees;
+    (void)heureDebut;
+    (void)heureFin;
+    return alertes;
+}

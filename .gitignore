@@ -1,0 +1,54 @@
+# Dossiers de génération (CMake, Visual Studio, CI)
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Testing/
+CMakeUserPresets.json
+CMakeSettings.json
+
+# Visual Studio et autres éditeurs : jamais dans le dépôt
+.vs/
+.vscode/
+.idea/
+*.sln
+*.vcxproj
+*.vcxproj.*
+*.user
+*.suo
+*.ipch
+*.VC.db
+*.VC.opendb
+x64/
+x86/
+Debug/
+Release/
+
+# Binaires et fichiers produits par la compilation
+*.exe
+*.dll
+*.obj
+*.o
+*.a
+*.lib
+*.so
+*.dylib
+*.pdb
+*.ilk
+*.idb
+*.pch
+*.exp
+*.out
+*.gch
+
+# Fichiers produits par les essais
+rapport*.txt
+data/generated/
+docs/doxygen/
+
+# Ne JAMAIS déposer de mot de passe ou de jeton
+*.key
+.env
+
+# Remarque : *.log n'est PAS ignoré, car data/exemple.log et les autres journaux de test sont suivis.

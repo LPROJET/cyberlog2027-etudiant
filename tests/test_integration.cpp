@@ -1,0 +1,42 @@
+// Test d'intégration (journal + détection + tri) sur un vrai fichier
+#include <fstream>
+#include "detection.h"
+#include "journal.h"
+#include "mini_test.h"
+
+TEST(Integration, FichierExemple) {
+    std::ifstream fichier(std::string(DATA_DIR) + "/exemple.log");
+    EXPECT_TRUE(fichier.is_open());
+    int rejetees = 0;
+    std::vector<LogEntry> entrees = lireFlux(fichier, rejetees);
+
+    std::vector<std::string> listeNoire;
+    listeNoire.push_back("203.0.113.66");
+    std::vector<Alerte> alertes = analyser(entrees, listeNoire);
+
+    ASSERT_EQ(3, static_cast<int>(alertes.size()));
+    EXPECT_EQ(3, alertes[0].niveau);
+    EXPECT_EQ("203.0.113.66", alertes[0].ip);
+    EXPECT_EQ(2, alertes[1].niveau);
+    EXPECT_EQ("203.0.113.7", alertes[1].ip);
+    EXPECT_EQ(1, alertes[2].niveau);
+    EXPECT_EQ("10.0.0.5", alertes[2].ip);
+}
+
+TEST(Integration, FichierAvecFinsDeLigneWindows) {
+    std::ifstream fichier(std::string(DATA_DIR) + "/crlf.log", std::ios::binary);
+    EXPECT_TRUE(fichier.is_open());
+    int rejetees = 0;
+    std::vector<LogEntry> entrees = lireFlux(fichier, rejetees);
+    EXPECT_EQ(10, static_cast<int>(entrees.size()));
+    EXPECT_EQ(1, rejetees);
+}
+
+TEST(Integration, FichierVide) {
+    std::ifstream fichier(std::string(DATA_DIR) + "/vide.log");
+    EXPECT_TRUE(fichier.is_open());
+    int rejetees = 0;
+    std::vector<LogEntry> entrees = lireFlux(fichier, rejetees);
+    EXPECT_EQ(0, static_cast<int>(entrees.size()));
+    EXPECT_EQ(0, rejetees);
+}

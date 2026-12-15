@@ -1,0 +1,45 @@
+// US-06 et US-07 : le rapport
+#include <sstream>
+#include "mini_test.h"
+#include "rapport.h"
+
+static bool contientTexte(const std::string& texte, const std::string& morceau) {
+    return texte.find(morceau) != std::string::npos;
+}
+
+TEST(Rapport, ContientLesCompteurs) {
+    std::vector<Alerte> alertes;
+    alertes.push_back(creerAlerte(3, "ListeNoire", "1.1.1.1", "msg", 1));
+    alertes.push_back(creerAlerte(1, "HorsHoraires", "2.2.2.2", "msg", 2));
+    std::ostringstream sortie;
+    ecrireRapport(sortie, alertes, 100, 3, 1.5);
+    std::string texte = sortie.str();
+    EXPECT_TRUE(contientTexte(texte, "Lignes analysees : 100"));
+    EXPECT_TRUE(contientTexte(texte, "Lignes rejetees : 3"));
+    EXPECT_TRUE(contientTexte(texte, "Alertes : 2 (Critique=1, Elevee=0, Moyenne=1)"));
+}
+
+TEST(Rapport, DetailDeLaPremiereAlerte) {
+    // TODO : écrire ce test. Scénario : detail De La Premiere Alerte.
+    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
+    A_COMPLETER();
+}
+
+TEST(Rapport, SansAlerte) {
+    std::vector<Alerte> alertes;
+    std::ostringstream sortie;
+    ecrireRapport(sortie, alertes, 0, 0, 0.0);
+    EXPECT_TRUE(contientTexte(sortie.str(), "Alertes : 0 (Critique=0, Elevee=0, Moyenne=0)"));
+}
+
+TEST(Rapport, LimiteLeDetailA20Alertes) {
+    // TODO : écrire ce test. Scénario : limite Le Detail A20 Alertes.
+    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
+    A_COMPLETER();
+}
+
+TEST(Rapport, PasDeLigneSupplementaireA20Alertes) {
+    // TODO : écrire ce test. Scénario : pas De Ligne Supplementaire A20 Alertes.
+    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
+    A_COMPLETER();
+}

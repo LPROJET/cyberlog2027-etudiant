@@ -1,0 +1,23 @@
+# Livraison continue (CD) : quand on pousse une étiquette "v1.0.0", GitHub compile
+# et publie une "Release" avec l'exécutable.
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Créer la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create ${{ github.ref_name }} build/Release/cyberlog.exe --generate-notes
