@@ -15,57 +15,52 @@ TEST(Journal, LigneValide) {
 }
 
 TEST(Journal, TropPeuDeChamps) {
-    // TODO : écrire ce test. Scénario : trop Peu De Champs.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    LogEntry e;
+    EXPECT_FALSE(lireLigne("1767225600;192.168.1.10;alice", e));
 }
 
 TEST(Journal, TropDeChamps) {
-    // TODO : écrire ce test. Scénario : trop De Champs.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    LogEntry e;
+    EXPECT_FALSE(lireLigne("1;1.1.1.1;a;LOGIN;FAIL;en_trop", e));
 }
 
 TEST(Journal, HorodatageNonNumerique) {
-    // TODO : écrire ce test. Scénario : horodatage Non Numerique.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    LogEntry e;
+    EXPECT_FALSE(lireLigne("abc;1.1.1.1;a;LOGIN;FAIL", e));
 }
 
 TEST(Journal, HorodatagePartiellementNumerique) {
-    // TODO : écrire ce test. Scénario : horodatage Partiellement Numerique.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    LogEntry e;
+    EXPECT_FALSE(lireLigne("12abc;1.1.1.1;a;LOGIN;FAIL", e));
 }
 
 TEST(Journal, EvenementInconnu) {
-    // TODO : écrire ce test. Scénario : evenement Inconnu.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    LogEntry e;
+    EXPECT_FALSE(lireLigne("1;1.1.1.1;a;HACK;FAIL", e));
 }
 
 TEST(Journal, ResultatInconnu) {
-    // TODO : écrire ce test. Scénario : resultat Inconnu.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    LogEntry e;
+    EXPECT_FALSE(lireLigne("1;1.1.1.1;a;LOGIN;PEUT_ETRE", e));
 }
 
 TEST(Journal, IpVide) {
-    // TODO : écrire ce test. Scénario : ip Vide.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    LogEntry e;
+    EXPECT_FALSE(lireLigne("1;;a;LOGIN;FAIL", e));
 }
 
 TEST(Journal, FinDeLigneWindows) {
-    // TODO : écrire ce test. Scénario : fin De Ligne Windows.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    LogEntry e;
+    EXPECT_TRUE(lireLigne("1767225600;1.1.1.1;a;LOGIN;FAIL\r", e));
+    EXPECT_EQ("FAIL", e.resultat);
 }
 
 TEST(Journal, FluxAvecUneLigneInvalide) {
-    // TODO : écrire ce test. Scénario : flux Avec Une Ligne Invalide.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::istringstream flux("1;1.1.1.1;a;LOGIN;FAIL\nn'importe quoi\n2;1.1.1.1;a;LOGIN;FAIL\n");
+    int rejetees = 99;
+    std::vector<LogEntry> entrees = lireFlux(flux, rejetees);
+    EXPECT_EQ(2, static_cast<int>(entrees.size()));
+    EXPECT_EQ(1, rejetees);
 }
 
 TEST(Journal, FluxVide) {
@@ -77,13 +72,18 @@ TEST(Journal, FluxVide) {
 }
 
 TEST(Journal, LignesVidesEtFinsDeLigneWindows) {
-    // TODO : écrire ce test. Scénario : lignes Vides Et Fins De Ligne Windows.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::istringstream flux("1;1.1.1.1;a;LOGIN;FAIL\r\n\r\n2;1.1.1.1;a;LOGOUT;SUCCESS\r\n");
+    int rejetees = 99;
+    std::vector<LogEntry> entrees = lireFlux(flux, rejetees);
+    EXPECT_EQ(2, static_cast<int>(entrees.size()));
+    EXPECT_EQ(0, rejetees);
 }
 
 TEST(Journal, FichierExemple) {
-    // TODO : écrire ce test. Scénario : fichier Exemple.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::ifstream fichier(std::string(DATA_DIR) + "/exemple.log");
+    EXPECT_TRUE(fichier.is_open());
+    int rejetees = 0;
+    std::vector<LogEntry> entrees = lireFlux(fichier, rejetees);
+    EXPECT_EQ(10, static_cast<int>(entrees.size()));
+    EXPECT_EQ(1, rejetees);
 }
