@@ -14,7 +14,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build
+      # Livraison : aucun test ne doit rester « en attente » (mode strict)
+      - run: cmake -S . -B build -DTESTS_STRICTS=ON
       - run: cmake --build build --config Release
       - run: ctest --test-dir build -C Release --output-on-failure
       - name: Créer la release

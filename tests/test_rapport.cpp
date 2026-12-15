@@ -8,6 +8,7 @@ static bool contientTexte(const std::string& texte, const std::string& morceau) 
 }
 
 TEST(Rapport, ContientLesCompteurs) {
+    EN_ATTENTE("US-06 : ecrireRapport pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::vector<Alerte> alertes;
     alertes.push_back(creerAlerte(3, "ListeNoire", "1.1.1.1", "msg", 1));
     alertes.push_back(creerAlerte(1, "HorsHoraires", "2.2.2.2", "msg", 2));
@@ -28,6 +29,7 @@ TEST(Rapport, DetailDeLaPremiereAlerte) {
 }
 
 TEST(Rapport, SansAlerte) {
+    EN_ATTENTE("US-06 : ecrireRapport pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::vector<Alerte> alertes;
     std::ostringstream sortie;
     ecrireRapport(sortie, alertes, 0, 0, 0.0);
