@@ -14,13 +14,17 @@ TEST(Integration, FichierExemple) {
     listeNoire.push_back("203.0.113.66");
     std::vector<Alerte> alertes = analyser(entrees, listeNoire);
 
-    ASSERT_EQ(3, static_cast<int>(alertes.size()));
+    // 203.0.113.7 : force brute (niveau 2) puis connexion réussie 7 s après (niveau 3, US-11)
+    ASSERT_EQ(4, static_cast<int>(alertes.size()));
     EXPECT_EQ(3, alertes[0].niveau);
-    EXPECT_EQ("203.0.113.66", alertes[0].ip);
-    EXPECT_EQ(2, alertes[1].niveau);
-    EXPECT_EQ("203.0.113.7", alertes[1].ip);
-    EXPECT_EQ(1, alertes[2].niveau);
-    EXPECT_EQ("10.0.0.5", alertes[2].ip);
+    EXPECT_EQ("SuccesApresEchecs", alertes[0].regle);
+    EXPECT_EQ("203.0.113.7", alertes[0].ip);
+    EXPECT_EQ(3, alertes[1].niveau);
+    EXPECT_EQ("203.0.113.66", alertes[1].ip);
+    EXPECT_EQ(2, alertes[2].niveau);
+    EXPECT_EQ("203.0.113.7", alertes[2].ip);
+    EXPECT_EQ(1, alertes[3].niveau);
+    EXPECT_EQ("10.0.0.5", alertes[3].ip);
 }
 
 TEST(Integration, FichierAvecFinsDeLigneWindows) {

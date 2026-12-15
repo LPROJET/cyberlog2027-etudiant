@@ -20,9 +20,11 @@ TEST(Rapport, ContientLesCompteurs) {
 }
 
 TEST(Rapport, DetailDeLaPremiereAlerte) {
-    // TODO : écrire ce test. Scénario : detail De La Premiere Alerte.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::vector<Alerte> alertes;
+    alertes.push_back(creerAlerte(3, "ListeNoire", "1.1.1.1", "bloquee", 42));
+    std::ostringstream sortie;
+    ecrireRapport(sortie, alertes, 1, 0, 0.0);
+    EXPECT_TRUE(contientTexte(sortie.str(), "[CRITIQUE] t=42 ip=1.1.1.1 ListeNoire : bloquee"));
 }
 
 TEST(Rapport, SansAlerte) {
@@ -33,13 +35,17 @@ TEST(Rapport, SansAlerte) {
 }
 
 TEST(Rapport, LimiteLeDetailA20Alertes) {
-    // TODO : écrire ce test. Scénario : limite Le Detail A20 Alertes.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::vector<Alerte> alertes;
+    for (int i = 0; i < 30; i++) alertes.push_back(creerAlerte(1, "HorsHoraires", "1.1.1.1", "m", i));
+    std::ostringstream sortie;
+    ecrireRapport(sortie, alertes, 30, 0, 0.0);
+    EXPECT_TRUE(contientTexte(sortie.str(), "... (10 alertes supplementaires)"));
 }
 
 TEST(Rapport, PasDeLigneSupplementaireA20Alertes) {
-    // TODO : écrire ce test. Scénario : pas De Ligne Supplementaire A20 Alertes.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::vector<Alerte> alertes;
+    for (int i = 0; i < 20; i++) alertes.push_back(creerAlerte(1, "HorsHoraires", "1.1.1.1", "m", i));
+    std::ostringstream sortie;
+    ecrireRapport(sortie, alertes, 20, 0, 0.0);
+    EXPECT_FALSE(contientTexte(sortie.str(), "supplementaires"));
 }
