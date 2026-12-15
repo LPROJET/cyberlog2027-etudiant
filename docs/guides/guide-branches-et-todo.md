@@ -4,10 +4,17 @@ Le dépôt étudiant est organisé comme un vrai projet d'équipe : **`main` com
 
 ## 1. Que contient `main` ?
 - Le **squelette** compile ; les fonctions à écrire contiennent un commentaire `TODO` et un `@todo` Doxygen.
-- Les tests sont de trois sortes : **verts** (déjà complets), **« à trous »** (le test contient `A_COMPLETER();` : il échoue tant que vous n'avez pas écrit le test), **rouges** (le test est écrit, le code manque).
+- Les tests sont de trois sortes : **verts** (déjà complets) ; **« à trous »** (le test contient `A_COMPLETER();` : il est **en attente** tant que vous ne l'avez pas écrit) ; **écrits, mais en attente** (le test est écrit, le code manque : sa première ligne est `EN_ATTENTE("...")`).
+- Un test **en attente** n'est ni vert ni rouge : il ne fait pas échouer la CI. C'est ce qui garde `main` vert au départ. Le résumé affiche `N tests, 0 en echec, M en attente`.
 - Le fichier de la story : `docs/stories/US-xx.md`.
 
-**Tests « à trous »** : écrire le test **avant** le code (TDD). Un test à trous qui n'est pas complété reste rouge, c'est voulu.
+**Le cycle d'une story** (TDD) :
+1. **Test à trous** : remplacez `A_COMPLETER();` par vos `EXPECT_...`. Le test devient **actif** : il est rouge tant que le code n'existe pas.
+2. **Test déjà écrit** : **supprimez** la ligne `EN_ATTENTE(...)` au début du test. Il devient actif, donc rouge.
+3. **Code** : écrivez le minimum pour que les tests de votre story passent au vert, **avant** de pousser.
+4. **Pull request** : aucun test de votre story ne doit rester « en attente » (c'est dans la Definition of Done). À la livraison (tag `vX.Y.Z`), le mode strict refuse **tout** test en attente.
+
+Si un test est en attente parce qu'il dépend d'une autre story pas encore fusionnée, son message le dit : supprimez la ligne quand cette story est dans `main`.
 
 ## 2. Les branches fournies
 | Branche | Story | À quel moment | Contenu |
@@ -18,7 +25,7 @@ Le dépôt étudiant est organisé comme un vrai projet d'équipe : **`main` com
 | `bonus/US-09-force-brute-rapide` | US-09 | bonus | test de performance |
 | `bonus/US-12-options-ligne-de-commande` | US-12 | bonus | `arguments.h`, tests |
 
-**Ordre de fusion conseillé** : US-11, puis US-13, puis US-14 (le serveur utilise le compteur et le sémaphore de US-13).
+**Ordre de fusion conseillé** : US-11, puis US-13, puis US-14. L'analyse parallèle (US-13) utilise la règle de US-11, et le serveur (US-14) utilise le compteur et le sémaphore de US-13 : fusionnée seule, une branche `fourni/` ne compile donc pas.
 
 ```
 git switch main
