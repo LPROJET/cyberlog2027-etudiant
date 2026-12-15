@@ -46,6 +46,7 @@ static std::set<std::string> empreintes(const std::vector<Alerte>& alertes) {
 }
 
 TEST(Performance, VersionRapideIdentiqueALaVersionSimple) {
+    EN_ATTENTE("US-09 : la version rapide de la force brute pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::vector<LogEntry> v = fabriquer(10000);
     std::vector<Alerte> simple = detecterForceBruteSimple(v);
     std::vector<Alerte> rapide = detecterForceBrute(v);
@@ -54,6 +55,7 @@ TEST(Performance, VersionRapideIdentiqueALaVersionSimple) {
 }
 
 TEST(Performance, VersionRapideSur200000LignesEnMoinsDe2Secondes) {
+    EN_ATTENTE("US-09 : la version rapide de la force brute pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::vector<LogEntry> v = fabriquer(200000);
     Chrono chrono;
     std::vector<Alerte> a = detecterForceBrute(v);
