@@ -5,6 +5,7 @@
 #include "mini_test.h"
 
 TEST(Integration, FichierExemple) {
+    EN_ATTENTE("US-06 : analyser, apres US-01 a US-05 pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::ifstream fichier(std::string(DATA_DIR) + "/exemple.log");
     EXPECT_TRUE(fichier.is_open());
     int rejetees = 0;
@@ -24,6 +25,7 @@ TEST(Integration, FichierExemple) {
 }
 
 TEST(Integration, FichierAvecFinsDeLigneWindows) {
+    EN_ATTENTE("US-01 et US-02 : lireFlux et lireLigne pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::ifstream fichier(std::string(DATA_DIR) + "/crlf.log", std::ios::binary);
     EXPECT_TRUE(fichier.is_open());
     int rejetees = 0;
