@@ -627,7 +627,7 @@ TEST(Journal, LigneValide) {
 - `ASSERT_EQ` : comme `EXPECT_EQ` mais **arrête** le test (à utiliser avant `alertes[0]`).
 
 ## La méthode : rouge, vert, nettoyer
-1. **Rouge** : on lit le test ; il échoue (la fonction n'existe pas encore). Ce n'est pas une erreur, c'est le point de départ.
+1. **Rouge** : on lit le test ; il échoue (la fonction n'existe pas encore). Ce n'est pas une erreur, c'est le point de départ. Dans CyberLog, un test écrit dont le code manque est d'abord « en attente » : on **supprime** sa ligne `EN_ATTENTE(...)` pour le rendre rouge.
 2. **Vert** : on écrit le **minimum** de code pour qu'il passe.
 3. **Nettoyer** : on rend le code lisible sans changer son comportement ; les tests assurent qu'on ne casse rien.
 C'est la méthode des branches de story de CyberLog.
