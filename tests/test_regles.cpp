@@ -16,15 +16,18 @@ TEST(ListeNoire, UneAlerteMemeSiVueTroisFois) {
 }
 
 TEST(ListeNoire, IpNonListee) {
-    // TODO : écrire ce test. Scénario : ip Non Listee.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::vector<std::string> liste;
+    liste.push_back("203.0.113.66");
+    std::vector<LogEntry> v;
+    v.push_back(creer(0, "10.0.0.1", "alice", "LOGIN", "SUCCESS"));
+    EXPECT_EQ(0, nb(detecterListeNoire(v, liste)));
 }
 
 TEST(ListeNoire, ListeVide) {
-    // TODO : écrire ce test. Scénario : liste Vide.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::vector<std::string> liste;
+    std::vector<LogEntry> v;
+    v.push_back(creer(0, "10.0.0.1", "alice", "LOGIN", "SUCCESS"));
+    EXPECT_EQ(0, nb(detecterListeNoire(v, liste)));
 }
 
 // ----- Hors horaires (US-05) : plage autorisée 7 h - 20 h UTC -----
@@ -45,33 +48,23 @@ TEST(HorsHoraires, PasDAlerteA7hPile) {
 }
 
 TEST(HorsHoraires, PasDAlerteA8h) {
-    // TODO : écrire ce test. Scénario : pas DAlerte A8h.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    EXPECT_EQ(0, alertesHoraires(1767254400));
 }
 
 TEST(HorsHoraires, PasDAlerteA19h59m59) {
-    // TODO : écrire ce test. Scénario : pas DAlerte A19h59m59.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    EXPECT_EQ(0, alertesHoraires(1767297599));
 }
 
 TEST(HorsHoraires, AlerteA20hPile) {
-    // TODO : écrire ce test. Scénario : alerte A20h Pile.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    EXPECT_EQ(1, alertesHoraires(1767297600));
 }
 
 TEST(HorsHoraires, UnEchecNeDeclenchePas) {
-    // TODO : écrire ce test. Scénario : un Echec Ne Declenche Pas.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    EXPECT_EQ(0, alertesHoraires(1767236400, "FAIL"));
 }
 
 TEST(HorsHoraires, UneDeconnexionNeDeclenchePas) {
-    // TODO : écrire ce test. Scénario : une Deconnexion Ne Declenche Pas.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    EXPECT_EQ(0, alertesHoraires(1767236400, "SUCCESS", "LOGOUT"));
 }
 
 // ----- Assemblage et tri (US-06) -----
@@ -91,7 +84,7 @@ TEST(Analyser, TriParNiveauDecroissant) {
 }
 
 TEST(Analyser, JournalVide) {
-    // TODO : écrire ce test. Scénario : journal Vide.
-    // Aidez-vous des tests déjà écrits ci-dessus et de docs/stories/.
-    A_COMPLETER();
+    std::vector<LogEntry> v;
+    std::vector<std::string> liste;
+    EXPECT_EQ(0, nb(analyser(v, liste)));
 }
