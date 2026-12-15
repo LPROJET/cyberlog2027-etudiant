@@ -14,6 +14,7 @@ static std::string signature(const std::vector<Alerte>& alertes) {
 }
 
 TEST(Parallele, MemeResultatQueLaVersionSequentielleSurLeFichierExemple) {
+    EN_ATTENTE("US-13 : ce test a besoin de US-01 a US-06 et de US-11 deja fusionnees dans main. Supprimez cette ligne quand c'est le cas.");
     std::ifstream fichier(std::string(DATA_DIR) + "/exemple.log");
     int rejetees = 0;
     std::vector<LogEntry> entrees = lireFlux(fichier, rejetees);
