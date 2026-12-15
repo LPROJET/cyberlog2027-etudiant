@@ -6,6 +6,7 @@
 // ----- Liste noire (US-04) -----
 
 TEST(ListeNoire, UneAlerteMemeSiVueTroisFois) {
+    EN_ATTENTE("US-04 : detecterListeNoire pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::vector<std::string> liste;
     liste.push_back("203.0.113.66");
     std::vector<LogEntry> v;
@@ -40,6 +41,7 @@ static int alertesHoraires(long long t, const std::string& resultat = "SUCCESS",
 }
 
 TEST(HorsHoraires, AlerteA3h) {
+    EN_ATTENTE("US-05 : detecterHorsHoraires pas encore ecrit. Supprimez cette ligne en commencant la story.");
     EXPECT_EQ(1, alertesHoraires(1767236400));
 }
 
@@ -70,6 +72,7 @@ TEST(HorsHoraires, UneDeconnexionNeDeclenchePas) {
 // ----- Assemblage et tri (US-06) -----
 
 TEST(Analyser, TriParNiveauDecroissant) {
+    EN_ATTENTE("US-06 : analyser, apres US-03 a US-05 pas encore ecrit. Supprimez cette ligne en commencant la story.");
     std::vector<LogEntry> v = echecs({1767254400, 1767254410, 1767254420, 1767254430, 1767254440}, "10.0.0.9");
     v.push_back(creer(1767255400, "203.0.113.66", "guest", "FILE_ACCESS", "SUCCESS"));
     v.push_back(creer(1767236400, "10.0.0.5", "bob", "LOGIN", "SUCCESS"));
