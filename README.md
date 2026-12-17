@@ -25,7 +25,7 @@ ctest --test-dir build -C Release --output-on-failure
 |---|---|
 | `docs/stories/` | **la fiche de votre story** : à lire en premier |
 | `docs/` | cahier des charges, analyse, conception, diagrammes |
-| `docs/guides/` | guides : Git, Visual Studio, tests, Doxygen, sockets… |
+| `docs/guides/` | guides : Git, Visual Studio, Code::Blocks, tests, Doxygen, sockets, ThreadSanitizer… |
 | `src/`, `app/` | le code ; une story = un fichier dans `src/` |
 | `tests/` | les tests : lisez-les avant de coder |
 | `.github/` | modèles d'issue et de pull request, intégration continue |
