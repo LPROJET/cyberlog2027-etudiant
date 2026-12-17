@@ -26,7 +26,7 @@ Les exemples sont ceux de CyberLog : dépôt `cyberlog2027-g1` ou `-g2` dans l'o
 
 ## Comprendre Git en 5 minutes
 
-Git prend des photos de tout votre projet, une photo à chaque `commit`, et les range dans l'ordre. Vous pouvez ainsi revenir à n'importe quelle photo, et travailler à plusieurs sans vous écraser. Image de la vie quotidienne : un déménagement. Vous posez les objets dans un carton (`git add`), vous fermez et étiquetez le carton (`git commit`), puis le camion l'emmène à l'entrepôt commun (`git push`).
+Git prend des photos de tout votre projet, une photo à chaque `commit`, et les range dans l'ordre. Vous pouvez ainsi revenir à n'importe quelle photo, et travailler à plusieurs sans vous écraser. Image de la vie courante : un déménagement. Vous posez les objets dans un carton (`git add`), vous fermez et étiquetez le carton (`git commit`), puis le camion l'emmène à l'entrepôt commun (`git push`).
 
 Tout le guide repose sur **quatre endroits**. Quand une commande vous surprend, demandez-vous : « entre quels endroits déplace-t-elle mes fichiers ? »
 
@@ -113,7 +113,7 @@ git status
 
 Avant le premier `git add`, créez le `.gitignore` (voir la partie CyberLog), sinon le dossier `build/` sera enregistré. Dans le projet CyberLog vous n'aurez pas à faire ceci : le dépôt de votre groupe est créé à partir du modèle de l'enseignant.
 
-## Groupe 2 : le travail quotidien
+## Groupe 2 : le travail de tous les jours
 
 Ce sont les commandes que vous tapez dix fois par jour. Réflexe à prendre : `git status` **avant et après** chaque autre commande, comme regarder dans le rétroviseur avant de démarrer.
 
@@ -456,7 +456,7 @@ Le `reflog` garde les commits pendant plusieurs semaines : la plupart du temps, 
 
 ## Groupe 7 : les outils utiles
 
-Ces commandes ne sont pas « du quotidien », mais elles sauvent des situations.
+Ces commandes ne sont pas « de tous les jours », mais elles sauvent des situations.
 
 | Commande                  | À quoi elle sert                   | Exemple                                |
 |------------------------------------------------------------------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------|
@@ -640,7 +640,7 @@ La CI compile en **Release**. Quand CMake produit un projet **multi-configuratio
 | La CI est rouge sur Windows et verte sur Linux (ou l'inverse) | Chemin, majuscules, fin de ligne, ou test dépendant de l'ordre | Ouvrir le journal de l'étape en rouge (guide de l'intégration continue), corriger, repousser |
 | Le test d'un camarade échoue après ma fusion | Mon changement casse son code | `git log --oneline` pour trouver le commit ; `git bisect` si besoin ; en urgence `git revert` |
 | Un gros fichier généré a été commité | Il n'était pas dans un dossier ignoré | `git rm --cached <fichier>`, le placer dans `data/generated/`, commit, push |
-| Mes branches `fourni/…`, `bonus/…`, `depart-seance-…` sont absentes | Le dépôt du groupe a été créé **sans** *Include all branches* | Prévenir l'enseignante : le dépôt est à recréer à partir du modèle |
+| Mes branches `fourni/…`, `bonus/…`, `depart-seance-…` sont absentes | Le dépôt du groupe n'a pas toutes ses branches | Prévenir l'enseignante : elle les pousse |
 
 ### Une séance type, commande par commande
 
@@ -662,16 +662,13 @@ Un compte GitHub (adresse e-mail personnelle ou scolaire), **Git pour Windows** 
 
 La première opération réseau (`git clone`, `git push`) ouvre la fenêtre de connexion du *Git Credential Manager*. GitHub n'accepte plus le mot de passe du compte en ligne de commande : n'inventez pas de jeton, utilisez cette fenêtre (ou `gh auth login`).
 
-### Étape 3 : le dépôt du groupe (un seul membre)
+### Étape 3 : le dépôt du groupe (créé par l'enseignante)
 
-Le dépôt **n'est pas créé de zéro** : il vient du modèle de l'enseignante.
+Le dépôt **n'est pas créé par les étudiants** : l'enseignante le crée avant le 5/01, avec toutes les branches (`fourni/`, `bonus/`, `depart-seance-…`).
 
-1. Sur la page du dépôt modèle `cyberlog2027-etudiant` : **Use this template → Create a new repository**.
-2. Propriétaire : l'organisation **LPROJET**. Nom : `cyberlog2027-g1` ou `cyberlog2027-g2`.
-3. Cochez **Include all branches** (sinon les branches `fourni/`, `bonus/`, `depart-seance-…` n'existent pas).
-4. *Settings → Collaborators* : ajoutez les membres du groupe **et l'enseignante**.
-
-Les autres membres **clonent** (`git clone https://github.com/LPROJET/cyberlog2027-g1.git`). Ils ne recréent rien.
+1. Acceptez l'**invitation GitHub** reçue par e-mail : vous devenez collaborateur de `cyberlog2027-g1` ou `cyberlog2027-g2`.
+2. **Chacun clone** : `git clone https://github.com/LPROJET/cyberlog2027-g1.git`. Personne ne recrée rien.
+3. Il manque des branches ou l'invitation ? Prévenez l'enseignante.
 
 ### Étape 4 : les issues et le Kanban
 
