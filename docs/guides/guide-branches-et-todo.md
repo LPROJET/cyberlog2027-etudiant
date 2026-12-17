@@ -63,4 +63,4 @@ git switch -c reprise/seance-3bis origin/depart-seance-3bis
 ```
 Puis, si vous avez déjà des commits de votre binôme, fusionnez-les avec `git merge` ou prenez seulement les fichiers qui vous manquent avec `git restore --source origin/depart-seance-3bis -- src/regles.cpp`. Dites toujours au Scrum Master quelle branche vous avez utilisée.
 
-**Attention à la création du dépôt du groupe** : avec « Use this template », cochez **Include all branches**, sinon les branches `fourni/`, `bonus/` et `depart-seance-...` ne seront pas copiées.
+**Le dépôt du groupe est créé par l'enseignante** avec toutes les branches `fourni/`, `bonus/` et `depart-seance-...`. S'il en manque, prévenez-la.
