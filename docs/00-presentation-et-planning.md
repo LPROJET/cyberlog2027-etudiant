@@ -10,20 +10,21 @@ Un centre de supervision de sécurité (SOC), le **client**, vous demande **Cybe
 - **Product Owner : l'enseignant.** Il porte le besoin, ordonne le backlog et accepte les stories.
 - **Scrum Master : un binôme différent à chaque séance** (il anime le point de séance et tient le Kanban). Tout le monde code, le Scrum Master compris.
 - **Revue** : la pull request d'un binôme est relue par le **binôme suivant** (anneau B1 → B2 → B3 → B1).
-- **Git en console** partout (`git clone`, `git switch -c`, `git add`, `git commit`, `git push`) ; Visual Studio sert à ouvrir le dossier (*Fichier → Ouvrir un dossier*), compiler et déboguer.
+- **Git en console** partout (`git clone`, `git switch -c`, `git add`, `git commit`, `git push`) ; Visual Studio sert à ouvrir le dossier (*Fichier → Ouvrir un dossier*), compiler et déboguer (Code::Blocks est possible : voir la fiche `fiche-codeblocks-cyberlog`).
 - Les élèves en attente d'un passage à la soutenance **restent dans la salle**.
 
-## 3. Planning : 6 séances de 2 h
+## 3. Planning : du 5 janvier au 5 février
 | Séance | Date | Sprint | Contenu |
 |---|---|---|---|
-| S1 | ven. 8/01 | 1 | Analyse, backlog, dépôt, répartition des stories (par niveau), diagrammes de cadrage (collectifs), première story |
+| Lancement | mar. 5/01 | - | Cours commun de 1 h (présentation, méthode, test d'abord), puis séance de 2 h : poste prêt, Git et GitHub, premier test ; **constitution des binômes** en fin de séance |
+| S1 | ven. 8/01 | 1 | Backlog et estimation, distribution des stories par binôme (selon le niveau), diagrammes de cadrage (collectifs), mini-leçon Doxygen, premier test, tests de la première story |
 | S2 | ven. 15/01 | 1 | Stories du sprint 1, revue **R1** (non notée), rétrospective |
 | S3 | mar. 19/01 | 2 | Stories du sprint 2 : US-05, US-06 codées ; US-11 intégrer et expliquer |
-| S3 bis | ven. 22/01 | 2 | US-13 (threads, mutex, sémaphore), après le cours commun du 19/01 |
+| S3 bis | ven. 22/01 | 2 | US-13 (threads, mutex, sémaphore, ThreadSanitizer), après le cours commun du 19/01 |
 | S4 | mar. 26/01 | 2 | US-14 (serveur), revue **R2** (non notée), dossier de conception, Doxygen |
 | S5 | ven. 29/01 | - | **Soutenances** : 10 min par étudiant, en français, page personnelle notée, page commune du binôme conservée |
 
-Le sprint 1 compte 2 séances (S1 + S2), le sprint 2 en compte 3 (S3, S3 bis, S4). Les mardis 5/01, 19/01 et 26/01 comportent aussi 1 h de cours commun ; les accompagnements du mercredi (6, 13, 20 et 27/01) durent 1 h par groupe, sans code.
+Le sprint 1 compte 2 séances (S1 + S2), le sprint 2 en compte 3 (S3, S3 bis, S4). Les mardis 5/01, 19/01 et 26/01 comportent aussi 1 h de cours commun. Les **accompagnements du mercredi** (6, 13, 20 et 27/01, puis 3/02) durent 1 h par groupe, **en dehors du projet** et sans code : Scrum (6/01), programmation concurrente (13/01), API REST, JWT et sécurité (20/01), Docker en lecture (27/01), IA agentique et n8n (3/02). Deux séances bonus **facultatives et non notées** ont lieu les 2/02 (récapitulatif et ouverture à la programmation orientée objet) et 5/02 (Docker en autonomie).
 
 ## 4. Backlog en un coup d'œil
 14 stories : 10 stories obligatoires (26 points) et 4 stories bonus (11 points) (voir `04-backlog.md`).

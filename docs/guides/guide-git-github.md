@@ -38,10 +38,10 @@ Les trois zones de Git :
 
 ## 3. Récupérer le dépôt de départ
 
-L'enseignant fournit un **dépôt modèle** (*template repository*) : `cyberlog2027-etudiant`.
+L'enseignante crée le dépôt de chaque groupe **avant le 5/01**, avec toutes les branches (`fourni/`, `bonus/`, `depart-seance-...`).
 
-1. Un seul membre du groupe, sur la page du dépôt modèle : **Use this template → Create a new repository**. Propriétaire : l'organisation **LPROJET**. Nom : `cyberlog2027-g1` ou `cyberlog2027-g2` (selon votre groupe). Cochez **Include all branches** (sinon les branches `fourni/`, `bonus/` et `depart-seance-...` ne sont pas copiées). Le contenu est copié **sans** l'historique du modèle.
-2. *Settings → Collaborators* : ajouter les membres du groupe **et l'enseignant**.
+1. Vous recevez une **invitation GitHub par e-mail** (ou une notification sur github.com) : **acceptez-la**. Vous devenez collaborateur du dépôt `cyberlog2027-g1` ou `cyberlog2027-g2` (selon votre groupe) de l'organisation **LPROJET**.
+2. Personne ne recrée le dépôt : si l'invitation manque, prévenez l'enseignante.
 3. **Chacun** clone sur son poste, **en console** (terminal de Visual Studio : *Affichage → Terminal*, ou Git Bash) :
    ```
    git clone https://github.com/LPROJET/cyberlog2027-g1.git
