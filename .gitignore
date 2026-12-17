@@ -25,6 +25,14 @@ x86/
 Debug/
 Release/
 
+# Code::Blocks : à ne jamais déposer (générer le projet dans build/)
+*.cbp
+*.layout
+*.depend
+*.workspace
+bin/
+obj/
+
 # Binaires et fichiers produits par la compilation
 *.exe
 *.dll
