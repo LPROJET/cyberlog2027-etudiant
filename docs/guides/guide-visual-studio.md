@@ -4,7 +4,7 @@
 Dans *Visual Studio Installer*, charge de travail **Développement Desktop en C++**, avec le composant **Outils CMake C++ pour Windows**.
 
 ## 2. Ouvrir le projet
-D'abord **cloner en console** (`git clone https://github.com/LPROJET/cyberlog2027-g1.git`), puis *Fichier → Ouvrir → Dossier…* et choisir le dossier cloné. Visual Studio repère `CMakeLists.txt` et génère la configuration. La fenêtre **Sortie** (liste *CMake*) montre la progression ; la première fois, c'est un peu long.
+D'abord **cloner en console** (`git clone https://github.com/LPROJET/cyberlog2027-g23b.git`), puis *Fichier → Ouvrir → Dossier…* et choisir le dossier cloné. Visual Studio repère `CMakeLists.txt` et génère la configuration. La fenêtre **Sortie** (liste *CMake*) montre la progression ; la première fois, c'est un peu long.
 
 ## 3. Compiler, lancer, tester
 | Action | Où |
