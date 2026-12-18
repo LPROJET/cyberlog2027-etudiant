@@ -22,7 +22,7 @@
 **Sprint 1** : US-10, US-01, US-02, US-03, US-04 = **13 points**. **Sprint 2** : US-05, US-06, US-11, US-13, US-14 = **13 points**. Bonus : US-07, US-08, US-09, US-12 = **11 points** (US-07 et US-08 sont déjà livrées par `main.cpp` et `chrono`).
 
 ## Distribution par groupe
-| | Groupe 2 (4 binômes) | Groupe 1 (3 binômes) |
+| | Groupe G14B (4 binômes) | Groupe G23B (3 binômes) |
 |---|---|---|
 | B1 | US-01 → US-06 | US-01 + US-02 → US-06 |
 | B2 | US-02 → US-05 (tests en S1, code en S2) | US-03 → US-11 + US-13 |
