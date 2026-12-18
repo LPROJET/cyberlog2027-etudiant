@@ -40,12 +40,12 @@ Les trois zones de Git :
 
 L'enseignante crée le dépôt de chaque groupe **avant le 5/01**, avec toutes les branches (`fourni/`, `bonus/`, `depart-seance-...`).
 
-1. Vous recevez une **invitation GitHub par e-mail** (ou une notification sur github.com) : **acceptez-la**. Vous devenez collaborateur du dépôt `cyberlog2027-g1` ou `cyberlog2027-g2` (selon votre groupe) de l'organisation **LPROJET**.
+1. Vous recevez une **invitation GitHub par e-mail** (ou une notification sur github.com) : **acceptez-la**. Vous devenez collaborateur du dépôt `cyberlog2027-g23b` ou `cyberlog2027-g14b` (selon votre groupe) de l'organisation **LPROJET**.
 2. Personne ne recrée le dépôt : si l'invitation manque, prévenez l'enseignante.
 3. **Chacun** clone sur son poste, **en console** (terminal de Visual Studio : *Affichage → Terminal*, ou Git Bash) :
    ```
-   git clone https://github.com/LPROJET/cyberlog2027-g1.git
-   cd cyberlog2027-g1
+   git clone https://github.com/LPROJET/cyberlog2027-g23b.git
+   cd cyberlog2027-g23b
    ```
 4. Ouvrir dans Visual Studio : *Fichier → Ouvrir → Dossier…* et choisir le dossier cloné. Visual Studio ne sert qu'à **ouvrir, compiler et déboguer** ; **tout Git se fait en console**.
 
