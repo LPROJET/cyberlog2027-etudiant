@@ -6,7 +6,7 @@ Un centre de supervision de sécurité (SOC), le **client**, vous demande **Cybe
 **Le code est volontairement court.** On évalue d'abord : analyser un besoin, planifier, travailler en équipe agile avec Git et GitHub, modéliser, tester, intégrer en continu, documenter (Doxygen), recetter, mesurer, et expliquer ce qu'on a fait.
 
 ## 2. Organisation
-- **Un groupe = une équipe projet = un dépôt GitHub** de l'organisation LPROJET. Groupe 1 : 3 binômes (B1 à B3). Groupe 2 : 4 binômes (B1 à B4). Dans un binôme, un pilote et un copilote échangent les rôles toutes les 30 minutes.
+- **Un groupe = une équipe projet = un dépôt GitHub** de l'organisation LPROJET. Groupe G23B : 3 binômes (B1 à B3). Groupe G14B : 4 binômes (B1 à B4). Dans un binôme, un pilote et un copilote échangent les rôles toutes les 30 minutes.
 - **Product Owner : l'enseignant.** Il porte le besoin, ordonne le backlog et accepte les stories.
 - **Scrum Master : un binôme différent à chaque séance** (il anime le point de séance et tient le Kanban). Tout le monde code, le Scrum Master compris.
 - **Revue** : la pull request d'un binôme est relue par le **binôme suivant** (anneau B1 → B2 → B3 → B1).
