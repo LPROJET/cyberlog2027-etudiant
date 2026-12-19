@@ -57,7 +57,7 @@ Lisez de gauche à droite : `git add`, `git commit`, puis `git push`. `git pull`
 | Pull Request (PR)                            | Une demande de fusion sur GitHub, avec relecture par l'équipe        | Voir la partie GitHub                                                                                              |
 | Tag                                          | Une étiquette sur un commit important                                | `v1.0.0` pour la remise du projet                                              |
 
-## Groupe G23B : démarrer
+## Groupe 1 : démarrer
 
 À faire une seule fois par poste, puis une fois par projet. Les commandes se tapent dans *Git Bash*, PowerShell, ou le terminal de VS Code.
 
@@ -113,7 +113,7 @@ git status
 
 Avant le premier `git add`, créez le `.gitignore` (voir la partie CyberLog), sinon le dossier `build/` sera enregistré. Dans le projet CyberLog vous n'aurez pas à faire ceci : le dépôt de votre groupe est créé à partir du modèle de l'enseignant.
 
-## Groupe G14B : le travail de tous les jours
+## Groupe 2 : le travail de tous les jours
 
 Ce sont les commandes que vous tapez dix fois par jour. Réflexe à prendre : `git status` **avant et après** chaque autre commande, comme regarder dans le rétroviseur avant de démarrer.
 
@@ -710,7 +710,7 @@ Vous n'écrivez pas de fichier `ci.yml` : il est dans le dépôt (`.github/workf
 |-----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `fatal: not a git repository`                                   | Vous n'êtes pas dans le dossier du projet                                                                   | `cd` vers le dossier, ou `git init` s'il est nouveau                                                  |
 | `nothing to commit, working tree clean`                         | Rien n'a changé                                                                                             | Normal : pas d'erreur                                                                                                                                                         |
-| `Please tell me who you are`                                    | `user.name` et `user.email` absents | Groupe G23B, commandes `git config --global`                                                                                                 |
+| `Please tell me who you are`                                    | `user.name` et `user.email` absents | Groupe 1, commandes `git config --global`                                                                                                 |
 | `error: failed to push some refs`                               | GitHub a des commits que vous n'avez pas                                                                    | `git pull --rebase`, puis `git push`                                                                  |
 | `fatal: Authentication failed`                                  | Mot de passe refusé                                                                                         | Fenêtre de connexion du *Git Credential Manager* ou `gh auth login` (étape 2 de GitHub)                                                                                                       |
 | `Permission denied` / `403` | Vous n'êtes pas collaborateur du dépôt                                                                      | Demander l'invitation et l'accepter                                                                                                                                           |
